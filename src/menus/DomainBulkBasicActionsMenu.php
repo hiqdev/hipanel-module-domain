@@ -29,13 +29,13 @@ class DomainBulkBasicActionsMenu extends \hiqdev\yii2\menus\Menu
                 'label' => Yii::t('hipanel:domain', 'Renew'),
                 'url' => '#',
                 'linkOptions' => ['data-action' => Url::to(['@domain/bulk-renewal'])],
-                'visible' => Yii::$app->user->can('domain.pay'),
+                'visible' => Yii::$app->user->can('domain.renew'),
             ],
             [
                 'label' => Yii::t('hipanel:domain', 'Push domain'),
                 'url' => '#bulk-domain-push-modal',
                 'linkOptions' => ['data-toggle' => 'modal'],
-                'visible' => Yii::$app->user->can('domain.pay') || Yii::$app->user->can('manage'),
+                'visible' => Yii::$app->user->can('domain.push') || Yii::$app->user->can('manage'),
             ],
             // Hold
             '<li role="presentation" class="divider"></li>',

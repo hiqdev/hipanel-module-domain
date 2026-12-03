@@ -8,7 +8,7 @@ use yii\helpers\Url;
 /** @var CheckForm $model */
 $addToCartPath = '/domain/domain/add-to-cart-registration';
 
-$canBuyDomain = Yii::$app->user->isGuest || Yii::$app->user->can('domain.pay');
+$canBuyDomain = Yii::$app->user->isGuest || Yii::$app->user->can('domain.register');
 
 $isAvailableCssClass = $model->isAvailable ? 'available' : 'unavailable';
 $isSuggestionCssClass = $model->isSuggestion ? 'suggestion' : '';

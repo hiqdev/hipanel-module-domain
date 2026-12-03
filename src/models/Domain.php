@@ -795,7 +795,7 @@ class Domain extends Model
 
     public function canRenew()
     {
-        return $this->can('domain.pay') && $this->isRenewable();
+        return $this->can('domain.renew') && $this->isRenewable();
     }
 
     public function canRegenPassword()
