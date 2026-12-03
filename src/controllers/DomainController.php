@@ -73,6 +73,8 @@ class DomainController extends \hipanel\base\CrudController
             [
                 'class' => EasyAccessControl::class,
                 'actions' => [
+                    'add-to-cart-registration' => ['domain.register', EasyAccessControl::GUEST],
+                    'add-to-cart-transfer' => ['domain.transfer', EasyAccessControl::GUEST],
                     'add-to-cart-renewal' => 'domain.renew',
                     'bulk-renewal' => 'domain.renew',
                     'enable-freeze' => 'domain.freeze',
