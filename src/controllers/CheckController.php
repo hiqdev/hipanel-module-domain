@@ -11,6 +11,7 @@
 namespace hipanel\modules\domain\controllers;
 
 use hipanel\base\CrudController;
+use hipanel\filters\EasyAccessControl;
 use hipanel\helpers\ArrayHelper;
 use hipanel\modules\domain\forms\BulkCheckForm;
 use hipanel\modules\domain\forms\CheckForm;
@@ -33,6 +34,19 @@ class CheckController extends CrudController
         parent::__construct($id, $module, $config);
 
         $this->domainTariffRepository = $domainTariffRepository;
+    }
+
+    public function behaviors()
+    {
+        return array_merge(parent::behaviors(), [
+            [
+                'class' => EasyAccessControl::class,
+                'actions' => [
+                    'check-domain, check' => ['domain.register', EasyAccessControl::GUEST],
+                    '*' => true,
+                ],
+            ],
+        ]);
     }
 
     private function getAvailableZones()

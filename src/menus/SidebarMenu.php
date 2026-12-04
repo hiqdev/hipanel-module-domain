@@ -37,7 +37,7 @@ class SidebarMenu extends \hiqdev\yii2\menus\Menu
                     'check-domain' => [
                         'label' => Yii::t('hipanel:domain', 'Register domain'),
                         'url'   => ['/domain/check/check-domain'],
-                        'visible' => Yii::$app->user->can('domain.pay'),
+                        'visible' => Yii::$app->user->can('domain.register'),
                         'options' => [
                             'data-ga-check' => true,
                         ],
@@ -45,7 +45,7 @@ class SidebarMenu extends \hiqdev\yii2\menus\Menu
                     'transfer' => [
                         'label' => Yii::t('hipanel:domain', 'Transfer domain'),
                         'url'   => ['/domain/transfer/index'],
-                        'visible' => Yii::$app->user->can('domain.pay'),
+                        'visible' => Yii::$app->user->can('domain.transfer'),
                     ],
                     'whois' => [
                         'label' => Yii::t('hipanel:domain', 'WHOIS lookup'),

@@ -40,9 +40,8 @@ class TransferController extends \hipanel\base\CrudController
             [
                 'class' => EasyAccessControl::class,
                 'actions' => [
-                    'add-to-cart-transfer' => true,
+                    'add-to-cart-transfer, index' => ['domain.transfer', EasyAccessControl::GUEST],
                     'validate-form' => true,
-                    'index' => true,
                     '*' => 'domain.read',
                 ],
             ],
